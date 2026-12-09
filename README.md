@@ -1,4 +1,8 @@
-# Cake Cutting CLI
+<h1 align="center">Cake Cutting CLI</h1>
+
+<p align="center">
+  <a href="https://github.com/DerivadaDX/CakeCuttingCLI/releases/latest"><img src="https://img.shields.io/github/v/release/DerivadaDX/CakeCuttingCLI" alt="Release"></a>
+</p>
 
 ## Descripción
 
@@ -150,6 +154,16 @@ cc-cli.exe resolver --help
 
 - Marenco, J., & Tetzlaff, T. (2013). _Envy-free division of discrete cakes_. Discrete Applied Mathematics, 163(Part 2),
   233-244. [DOI: 10.1016/j.dam.2013.06.032](https://doi.org/10.1016/j.dam.2013.06.032)
+
+## Publicaciones
+
+Trabajos publicados a partir de este software:
+
+- Fernández, I., Marenco, J., & Tetzlaff, T. (2026). _Cake-cutting applied to genomic fragments with repeated
+  sequences_ [Poster]. XV Argentinian Conference in Bioinformatics and Computational Biology (XVCAB2C), Ciudad
+  Autónoma de Buenos Aires, Argentina.
+  [DOI: 10.5281/zenodo.25014552](https://doi.org/10.5281/zenodo.25014552) ·
+  [Repositorio del póster](https://github.com/DerivadaDX/cake-cutting-genomic-fragments-a2b2c-2026)
 - Fernández, I., Marenco, J., & Tetzlaff, T. (2025). _Técnicas evolutivas para división justa de tortas discretas_.
   JAIIO, Jornadas Argentinas de Informática, 11(14), 247-249.
   https://revistas.unlp.edu.ar/JAIIO/article/view/19486
