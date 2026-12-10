@@ -3,6 +3,7 @@
     <Authors>DerivadaDX</Authors>
     <Version>3.2.0</Version>
     <Copyright>Copyright © 2026 DerivadaDX. Licensed under GNU AGPL v3.</Copyright>
+    <TargetFramework>net10.0</TargetFramework>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
   </PropertyGroup>
 
