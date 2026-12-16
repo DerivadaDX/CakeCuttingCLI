@@ -1,6 +1,6 @@
 {
   "name": "cc-cli",
-  "version": "3.2.0",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "version": "commit-and-tag-version --skip.commit=true --skip.tag=true"

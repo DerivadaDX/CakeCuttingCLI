@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.0](https://github.com/DerivadaDX/CakeCuttingCLI/compare/v3.2.0...v4.0.0) (2026-12-16)
+
+### ⚠ BREAKING CHANGES
+
+* **resolver:** se estableció cortes-binarios como tipo de individuo predeterminado (#103)
+
+### Features
+
+* **resolver:** se estableció cortes-binarios como tipo de individuo predeterminado ([#103](https://github.com/DerivadaDX/CakeCuttingCLI/issues/103)) ([7f0483a](https://github.com/DerivadaDX/CakeCuttingCLI/commit/7f0483a6e1fd932554c545fd13118e1bf54384f1))
 ## [3.2.0](https://github.com/DerivadaDX/CakeCuttingCLI/compare/v3.1.2...v3.2.0) (2026-04-21)
 
 
