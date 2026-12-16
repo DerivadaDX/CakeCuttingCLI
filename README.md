@@ -4,28 +4,107 @@
   <a href="https://github.com/DerivadaDX/CakeCuttingCLI/releases/latest"><img src="https://img.shields.io/github/v/release/DerivadaDX/CakeCuttingCLI" alt="Release"></a>
 </p>
 
-## Descripción
+Cake Cutting CLI permite generar y resolver instancias de división justa de una torta discreta (_discrete cake-cutting_)
+desde la terminal. La torta se representa como una secuencia de **átomos indivisibles**. Cada agente puede asignar
+un valor distinto a cada átomo.
 
-Este proyecto implementa una interfaz de línea de comandos (CLI) para generar y resolver instancias del problema de
-división justa de una torta discreta (_discrete cake-cutting_) entre múltiples jugadores. Utiliza un algoritmo basado en
-técnicas genéticas para encontrar asignaciones **libres de envidia** (_envy-free_).
+Se busca dividir la secuencia en porciones contiguas y asignar una a cada agente. La asignación es **libre de envidia**
+si, según sus propias valoraciones, cada agente considera que su porción vale tanto como cualquier otra o más.
 
-La herramienta permite:
+## Descarga y ejecución
 
-- Generar y exportar instancias del problema con diferentes configuraciones.
-- Resolver instancias utilizando un algoritmo genético.
+En la sección **Assets** de la [última versión publicada](https://github.com/DerivadaDX/CakeCuttingCLI/releases/latest)
+se descarga el archivo ZIP correspondiente al sistema operativo y la arquitectura del equipo.
 
-## Contexto
+### Windows (PowerShell)
 
-El problema de **cake-cutting** es un problema de asignación justa, donde un recurso discreto debe ser distribuido entre
-varios jugadores con valoraciones diferentes sobre cada parte.
+Se elige el archivo terminado en `-win-x64.zip` para Windows de 64 bits o en `-win-x86.zip` para Windows de 32 bits.
+Se extrae el ZIP y se abre PowerShell en la carpeta que contiene `cc-cli.exe`. Para comprobar la versión se ejecuta:
 
-El pastel está compuesto por **átomos indivisibles**, y el objetivo es lograr una asignación **libre de envidia**, es
-decir, que ningún jugador prefiera la porción de otro en vez de la suya.
+```powershell
+.\cc-cli.exe --version
+```
+
+### Linux (x64)
+
+Se extrae el archivo terminado en `-linux-x64.zip` y se abre una terminal en la carpeta que contiene `cc-cli`.
+Se concede permiso de ejecución y se comprueba la versión:
+
+```bash
+chmod +x cc-cli
+./cc-cli --version
+```
+
+## Ejemplo: 18 átomos y 3 agentes
+
+Con `generar` se crea `instancia.dat` en la carpeta actual **y se sobrescribe si ya existe**. Con `resolver` se busca
+una asignación para esa instancia. Se fija la semilla en ambos comandos para poder repetir la generación de los datos
+y la búsqueda.
+
+Al omitir `--tipo-individuo`, se usa el tipo predeterminado, `cortes-binarios`.
+
+**Windows (PowerShell):**
+
+```powershell
+.\cc-cli.exe generar --atomos 18 --agentes 3 --seed 5
+.\cc-cli.exe resolver instancia.dat --seed 5
+```
+
+**Linux:**
+
+```bash
+./cc-cli generar --atomos 18 --agentes 3 --seed 5
+./cc-cli resolver instancia.dat --seed 5
+```
+
+En Linux x64 se obtuvo el siguiente resultado:
+
+```text
+Resultado encontrado después de 0 generaciones.
+Resultado obtenido: Cortes=[0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], Asignaciones=[3, 2, 1], Fitness=0.00.
+```
+
+<p align="center">
+  <img src="docs/cake-cutting-cli.webp" alt="Generación de instancia.dat y resolución con cortes binarios y semilla 5 en la terminal">
+</p>
+
+### Cómo se interpreta el resultado
+
+- **`Cortes`**: entre 18 átomos hay 17 lugares posibles para cortar. Un `1` indica un corte y un `0` indica que
+  los dos átomos vecinos quedan juntos. Al contar desde 1, los dos `1` marcan cortes después de los átomos 7 y 14.
+- **`Asignaciones`**: se indica qué agente recibe cada porción, de izquierda a derecha. Con `[3, 2, 1]`, el agente 3
+  recibe los átomos 1 a 7, el agente 2 recibe los átomos 8 a 14 y el agente 1 recibe los átomos 15 a 18.
+- **`Fitness`**: para cada agente se resta el valor de su propia porción del valor de la que más aprecia. Se suman
+  esas diferencias para medir la envidia total. Un valor positivo indica que al menos un agente prefiere otra porción.
+
+Para comprobar el reparto, se suman las valoraciones de los átomos de cada porción. En `instancia.dat`, después de
+la primera línea, cada fila corresponde a un átomo y cada columna a un agente. En la tabla se destaca en negrita
+el valor que cada agente asigna a su propia porción:
+
+| Agente | Átomos 1–7 | Átomos 8–14 | Átomos 15–18 |
+| ------ | ---------: | ----------: | -----------: |
+| 1      |       2266 |        2169 |     **2787** |
+| 2      |       3963 |    **4801** |         2016 |
+| 3      |   **3221** |        2715 |         2578 |
+
+En cada fila, el valor de la porción asignada es el mayor. Por ejemplo, el agente 1 prefiere los últimos cuatro
+átomos a cualquiera de las dos porciones de siete. Por eso, aunque las porciones tienen tamaños distintos, no hay
+envidia (`Fitness=0.00`).
+
+El algoritmo genético parte de un conjunto de repartos candidatos. En este ejemplo ya se encontró uno libre de
+envidia en la población inicial, de ahí el resultado de **0 generaciones**. En otros casos se combinan y modifican
+los candidatos para buscar repartos con menor envidia.
+
+Si se alcanza el límite de generaciones o de estancamiento, o se interrumpe la búsqueda con `Ctrl+C`, se informa
+el mejor reparto encontrado hasta ese momento. **La búsqueda no garantiza encontrar una solución libre de envidia**:
+un resultado con envidia no demuestra que sea imposible evitarla.
 
 ## Manual de la CLI
 
 ### Uso básico
+
+En el resto del manual, `cc-cli.exe` representa el ejecutable. Desde la carpeta de extracción se usa `.\cc-cli.exe`
+en PowerShell o `./cc-cli` en Linux.
 
 ```bash
 cc-cli.exe [comando] [argumentos] [opciones]
@@ -35,13 +114,14 @@ cc-cli.exe [comando] [argumentos] [opciones]
 
 #### 1. Generar instancias
 
-Genera matrices de valoración para el problema. Las instancias generadas usan el formato:
+Se genera una matriz de valoraciones. Para `m` átomos y `n` agentes, el formato es:
 
 ```
 [numero_de_atomos] [numero_de_agentes]
 [valor_11] [valor_12] ... [valor_1n]
 [valor_21] [valor_22] ... [valor_2n]
 ...
+[valor_m1] [valor_m2] ... [valor_mn]
 ```
 
 El archivo de salida se sobrescribe sin confirmación.
@@ -87,10 +167,8 @@ cc-cli.exe generar output/instancia.txt --atomos 5 --agentes 3 --seed 42 --valor
 
 #### 2. Resolver instancias
 
-Resuelve una instancia del problema de cake-cutting utilizando un algoritmo genético para encontrar una asignación
-libre de envidia.
-Durante la ejecución se puede presionar `Ctrl+C` para finalizar el algoritmo.
-En ese caso se muestra el mejor individuo encontrado hasta el momento.
+Se busca una asignación libre de envidia para la instancia indicada. Con `Ctrl+C` se detiene la búsqueda y se
+muestra el mejor individuo encontrado hasta el momento.
 
 **Sintaxis**:
 
@@ -107,7 +185,7 @@ cc-cli.exe resolver [ruta-instancia] [opciones]
 | `--cantidad-individuos`  | Cantidad de individuos por generación            | Entero positivo (default: 100)                                      |
 | `--limite-estancamiento` | Límite de generaciones sin mejora (0 = infinito) | Entero positivo (default: 1000)                                     |
 | `--seed`                 | Seed para el generador aleatorio                 | Entero (default: aleatorio)                                         |
-| `--tipo-individuo`       | Tipo de individuo a utilizar                     | intercambio, optimizacion o cortes-binarios (default: optimizacion) |
+| `--tipo-individuo`       | Tipo de individuo a utilizar                     | `intercambio`, `optimizacion` o `cortes-binarios` (predeterminado)  |
 
 **Ejemplos**:
 
