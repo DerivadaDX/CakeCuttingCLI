@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/DerivadaDX/CakeCuttingCLI/releases/latest"><img src="https://img.shields.io/github/v/release/DerivadaDX/CakeCuttingCLI" alt="Release"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/github/license/DerivadaDX/CakeCuttingCLI" alt="Licencia AGPL-3.0"></a>
 </p>
 
 Cake Cutting CLI permite generar y resolver instancias de división justa de una torta discreta (_discrete cake-cutting_)
