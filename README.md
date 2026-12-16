@@ -16,15 +16,6 @@ si, según sus propias valoraciones, cada agente considera que su porción vale 
 En la sección **Assets** de la [última versión publicada](https://github.com/DerivadaDX/CakeCuttingCLI/releases/latest)
 se descarga el archivo ZIP correspondiente al sistema operativo y la arquitectura del equipo.
 
-### Windows (PowerShell)
-
-Se elige el archivo terminado en `-win-x64.zip` para Windows de 64 bits o en `-win-x86.zip` para Windows de 32 bits.
-Se extrae el ZIP y se abre PowerShell en la carpeta que contiene `cc-cli.exe`. Para comprobar la versión se ejecuta:
-
-```powershell
-.\cc-cli.exe --version
-```
-
 ### Linux (x64)
 
 Se extrae el archivo terminado en `-linux-x64.zip` y se abre una terminal en la carpeta que contiene `cc-cli`.
@@ -35,6 +26,15 @@ chmod +x cc-cli
 ./cc-cli --version
 ```
 
+### Windows (PowerShell)
+
+Se elige el archivo terminado en `-win-x64.zip` para Windows de 64 bits o en `-win-x86.zip` para Windows de 32 bits.
+Se extrae el ZIP y se abre PowerShell en la carpeta que contiene el ejecutable `cc-cli`. Para comprobar la versión se ejecuta:
+
+```powershell
+.\cc-cli --version
+```
+
 ## Ejemplo: 18 átomos y 3 agentes
 
 Con `generar` se crea `instancia.dat` en la carpeta actual **y se sobrescribe si ya existe**. Con `resolver` se busca
@@ -43,18 +43,18 @@ y la búsqueda.
 
 Al omitir `--tipo-individuo`, se usa el tipo predeterminado, `cortes-binarios`.
 
-**Windows (PowerShell):**
-
-```powershell
-.\cc-cli.exe generar --atomos 18 --agentes 3 --seed 5
-.\cc-cli.exe resolver instancia.dat --seed 5
-```
-
 **Linux:**
 
 ```bash
 ./cc-cli generar --atomos 18 --agentes 3 --seed 5
 ./cc-cli resolver instancia.dat --seed 5
+```
+
+**Windows (PowerShell):**
+
+```powershell
+.\cc-cli generar --atomos 18 --agentes 3 --seed 5
+.\cc-cli resolver instancia.dat --seed 5
 ```
 
 En Linux x64 se obtuvo el siguiente resultado:
@@ -103,11 +103,11 @@ un resultado con envidia no demuestra que sea imposible evitarla.
 
 ### Uso básico
 
-En el resto del manual, `cc-cli.exe` representa el ejecutable. Desde la carpeta de extracción se usa `.\cc-cli.exe`
-en PowerShell o `./cc-cli` en Linux.
+En el resto del manual, `cc-cli` representa el ejecutable. Desde la carpeta de extracción se usa `./cc-cli`
+en Linux o `.\cc-cli` en PowerShell.
 
 ```bash
-cc-cli.exe [comando] [argumentos] [opciones]
+cc-cli [comando] [argumentos] [opciones]
 ```
 
 ### Comandos disponibles
@@ -129,7 +129,7 @@ El archivo de salida se sobrescribe sin confirmación.
 **Sintaxis**:
 
 ```bash
-cc-cli.exe generar [ruta-salida] [opciones]
+cc-cli generar [ruta-salida] [opciones]
 ```
 
 **Argumentos y opciones**:
@@ -147,22 +147,22 @@ cc-cli.exe generar [ruta-salida] [opciones]
 
 ```bash
 # Instancia básica
-cc-cli.exe generar --atomos 10 --agentes 3
+cc-cli generar --atomos 10 --agentes 3
 
 # Especificando archivo de salida
-cc-cli.exe generar output/instancia.txt --atomos 8 --agentes 2
+cc-cli generar output/instancia.txt --atomos 8 --agentes 2
 
 # Especificando seed
-cc-cli.exe generar --atomos 8 --agentes 2 --seed 42
+cc-cli generar --atomos 8 --agentes 2 --seed 42
 
 # Especificando valor máximo
-cc-cli.exe generar --atomos 8 --agentes 2 --valor-maximo 100
+cc-cli generar --atomos 8 --agentes 2 --valor-maximo 100
 
 # Con valoraciones disjuntas
-cc-cli.exe generar --atomos 15 --agentes 4 --disjuntas
+cc-cli generar --atomos 15 --agentes 4 --disjuntas
 
 # Ejemplo completo
-cc-cli.exe generar output/instancia.txt --atomos 5 --agentes 3 --seed 42 --valor-maximo 500 --disjuntas
+cc-cli generar output/instancia.txt --atomos 5 --agentes 3 --seed 42 --valor-maximo 500 --disjuntas
 ```
 
 #### 2. Resolver instancias
@@ -173,7 +173,7 @@ muestra el mejor individuo encontrado hasta el momento.
 **Sintaxis**:
 
 ```bash
-cc-cli.exe resolver [ruta-instancia] [opciones]
+cc-cli resolver [ruta-instancia] [opciones]
 ```
 
 **Argumentos y opciones**:
@@ -191,25 +191,25 @@ cc-cli.exe resolver [ruta-instancia] [opciones]
 
 ```bash
 # Resolver una instancia
-cc-cli.exe resolver instancia.dat
+cc-cli resolver instancia.dat
 
 # Especificando límite de generaciones
-cc-cli.exe resolver instancia.dat --limite-generaciones 1000
+cc-cli resolver instancia.dat --limite-generaciones 1000
 
 # Especificando cantidad de individuos
-cc-cli.exe resolver instancia.dat --cantidad-individuos 500
+cc-cli resolver instancia.dat --cantidad-individuos 500
 
 # Especificando límite de estancamiento
-cc-cli.exe resolver instancia.dat --limite-estancamiento 500
+cc-cli resolver instancia.dat --limite-estancamiento 500
 
 # Especificando tipo de individuo
-cc-cli.exe resolver instancia.dat --tipo-individuo optimizacion
+cc-cli resolver instancia.dat --tipo-individuo optimizacion
 
 # Especificando seed
-cc-cli.exe resolver instancia.dat --seed 42
+cc-cli resolver instancia.dat --seed 42
 
 # Ejemplo completo
-cc-cli.exe resolver instancia.dat --limite-generaciones 1000 --cantidad-individuos 500 --limite-estancamiento 500 --tipo-individuo intercambio --seed 42
+cc-cli resolver instancia.dat --limite-generaciones 1000 --cantidad-individuos 500 --limite-estancamiento 500 --tipo-individuo intercambio --seed 42
 ```
 
 #### 3. Otros comandos
@@ -217,15 +217,15 @@ cc-cli.exe resolver instancia.dat --limite-generaciones 1000 --cantidad-individu
 **Mostrar versión:**
 
 ```bash
-cc-cli.exe --version
+cc-cli --version
 ```
 
 **Ayuda:**
 
 ```bash
-cc-cli.exe --help
-cc-cli.exe generar --help
-cc-cli.exe resolver --help
+cc-cli --help
+cc-cli generar --help
+cc-cli resolver --help
 ```
 
 ## Base teórica e implementación
