@@ -30,7 +30,7 @@ internal class ResolverCommand
         {
             Description = "Límite de generaciones sin mejora (0 = infinito)",
         };
-        var tipoIndividuoOption = new Option<string>("--tipo-individuo", () => "optimizacion")
+        var tipoIndividuoOption = new Option<string>("--tipo-individuo", () => "cortes-binarios")
         {
             Description = "Tipo de individuo a utilizar (intercambio|optimizacion|cortes-binarios)",
         };
