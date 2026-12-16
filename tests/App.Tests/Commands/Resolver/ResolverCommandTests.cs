@@ -75,7 +75,7 @@ public class ResolverCommandTests
 
         string tipoIndividuo = comandoResolver.Parse("instancia.dat").GetValueForOption(tipoIndividuoOption);
 
-        Assert.Equal("optimizacion", tipoIndividuo);
+        Assert.Equal("cortes-binarios", tipoIndividuo);
     }
 
     [Fact]
